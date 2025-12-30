@@ -1,0 +1,99 @@
+{
+  "general": {
+    "password_page": {
+      "opening_soon": "Opening Soon",
+      "powered_by_shopify_html": "Powered by Shopify"
+    },
+    "404": {
+      "title": "Page not found",
+      "subtext": "Sorry, we couldn't find the page you're looking for.",
+      "link": "Continue Shopping"
+    },
+    "meta": {
+      "tags": "Tagged \"{{ tags }}\"",
+      "page": "Page {{ page }}"
+    },
+    "breadcrumbs": {
+      "home": "Home"
+    },
+    "newsletter_form": {
+      "newsletter_email": "Email address",
+      "submit": "Subscribe",
+      "confirmation": "Thanks for subscribing!"
+    },
+    "search": {
+      "search": "Search",
+      "placeholder": "Search our store...",
+      "results_for": "Results for",
+      "no_results": "No results found"
+    }
+  },
+  "products": {
+    "product": {
+      "add_to_cart": "Add to Cart",
+      "sold_out": "Sold Out",
+      "unavailable": "Unavailable",
+      "quantity": "Quantity",
+      "sale": "Sale",
+      "new": "New"
+    }
+  },
+  "collections": {
+    "general": {
+      "no_matches": "No products found"
+    }
+  },
+  "cart": {
+    "general": {
+      "title": "Your Cart",
+      "empty": "Your cart is empty",
+      "subtotal": "Subtotal",
+      "continue_shopping": "Continue Shopping",
+      "checkout": "Checkout",
+      "update": "Update",
+      "remove": "Remove"
+    }
+  },
+  "customer": {
+    "account": {
+      "title": "My Account",
+      "orders": "Order History",
+      "addresses": "Addresses",
+      "logout": "Log Out"
+    },
+    "login": {
+      "title": "Login",
+      "email": "Email",
+      "password": "Password",
+      "sign_in": "Sign In",
+      "forgot_password": "Forgot password?",
+      "create_account": "Create Account"
+    },
+    "register": {
+      "title": "Create Account",
+      "first_name": "First Name",
+      "last_name": "Last Name",
+      "email": "Email",
+      "password": "Password",
+      "submit": "Create"
+    }
+  },
+  "gift_cards": {
+    "issued": {
+      "title": "Gift Card",
+      "subtext": "Here's your gift card!",
+      "expiration_date": "Expires on {{ expires_on }}",
+      "add_to_apple_wallet": "Add to Apple Wallet",
+      "shop_link": "Shop Now",
+      "print": "Print",
+      "disabled": "This gift card has been disabled"
+    }
+  },
+  "accessibility": {
+    "skip_to_content": "Skip to content",
+    "close": "Close",
+    "menu": "Menu",
+    "search": "Search",
+    "cart": "Cart"
+  }
+}

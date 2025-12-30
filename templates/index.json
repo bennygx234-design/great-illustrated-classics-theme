@@ -1,0 +1,234 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero",
+      "settings": {
+        "height": "full",
+        "overlay_opacity": 20,
+        "subheading": "Timeless Stories for Young Readers",
+        "heading": "Where Classic Literature Comes to Life",
+        "text": "Beautifully illustrated adaptations of the world's greatest stories, designed to inspire a lifelong love of reading.",
+        "text_alignment": "center",
+        "button_label": "Explore Collection",
+        "button_link": "/collections/all",
+        "button_secondary_label": "Learn More",
+        "button_secondary_link": "/pages/about",
+        "show_featured_books": true,
+        "show_scroll_indicator": true,
+        "show_trust_badges": true
+      }
+    },
+    "featured-collections": {
+      "type": "featured-collections",
+      "settings": {
+        "subheading": "Browse by Category",
+        "heading": "Explore Our Collections",
+        "description": "From timeless adventures to heartwarming tales, find the perfect classic for every young reader.",
+        "show_view_all": true,
+        "view_all_text": "View All Collections"
+      },
+      "blocks": {
+        "collection-1": {
+          "type": "collection",
+          "settings": {
+            "title": "Great Illustrated Classics",
+            "description": "Our flagship series featuring 66 beloved titles",
+            "size": "featured"
+          }
+        },
+        "collection-2": {
+          "type": "collection",
+          "settings": {
+            "title": "Heroes of America",
+            "description": "Inspiring stories of American legends",
+            "size": "medium"
+          }
+        },
+        "collection-3": {
+          "type": "collection",
+          "settings": {
+            "title": "Fright Time",
+            "description": "Thrilling tales for brave readers",
+            "size": "medium"
+          }
+        },
+        "collection-4": {
+          "type": "collection",
+          "settings": {
+            "title": "Spanish Editions",
+            "description": "Los Grandes Clásicos Ilustrados",
+            "size": "medium"
+          }
+        }
+      },
+      "block_order": ["collection-1", "collection-2", "collection-3", "collection-4"]
+    },
+    "featured-products": {
+      "type": "featured-products",
+      "settings": {
+        "subheading": "Bestselling Classics",
+        "heading": "Our Most Loved Books",
+        "description": "Discover the timeless stories that have captivated generations of young readers.",
+        "products_to_show": 8,
+        "columns": "4",
+        "show_filter_tabs": false,
+        "show_view_all": true,
+        "view_all_text": "View All Books"
+      }
+    },
+    "story": {
+      "type": "story",
+      "settings": {
+        "subheading": "Our Story",
+        "heading": "Bringing Classics to Life Since 1990",
+        "text": "<p>For over three decades, Great Illustrated Classics has been dedicated to making timeless literature accessible to young readers. Our beautifully illustrated adaptations preserve the heart of each story while making them perfect for developing readers.</p><p>Every book features illustrations on every other page, bringing characters and adventures to vivid life. Recommended by educators and loved by families worldwide.</p>",
+        "badge_number": "66+",
+        "badge_text": "Classic Titles",
+        "button_label": "Explore Our Story",
+        "button_link": "/pages/about",
+        "show_stats": true,
+        "show_features": true,
+        "enable_parallax": true
+      },
+      "blocks": {
+        "stat-1": {
+          "type": "stat",
+          "settings": {
+            "number": "66",
+            "suffix": "+",
+            "label": "Classic Titles"
+          }
+        },
+        "stat-2": {
+          "type": "stat",
+          "settings": {
+            "number": "30",
+            "suffix": "+",
+            "label": "Years of Excellence"
+          }
+        },
+        "stat-3": {
+          "type": "stat",
+          "settings": {
+            "number": "1",
+            "suffix": "M+",
+            "label": "Books Sold"
+          }
+        },
+        "feature-1": {
+          "type": "feature",
+          "settings": {
+            "icon": "book",
+            "title": "Illustrations on Every Page",
+            "text": "Beautiful artwork brings stories to life."
+          }
+        },
+        "feature-2": {
+          "type": "feature",
+          "settings": {
+            "icon": "check",
+            "title": "Educator Approved",
+            "text": "Recommended by teachers and librarians."
+          }
+        },
+        "feature-3": {
+          "type": "feature",
+          "settings": {
+            "icon": "heart",
+            "title": "Family Favorite",
+            "text": "Loved by multiple generations of readers."
+          }
+        }
+      },
+      "block_order": ["stat-1", "stat-2", "stat-3", "feature-1", "feature-2", "feature-3"]
+    },
+    "testimonials": {
+      "type": "testimonials",
+      "settings": {
+        "subheading": "Reviews",
+        "heading": "What Parents & Educators Say",
+        "description": "Join thousands of families who have discovered the joy of classic literature with our illustrated editions.",
+        "show_trust_indicators": true
+      },
+      "blocks": {
+        "testimonial-1": {
+          "type": "testimonial",
+          "settings": {
+            "quote": "These books have transformed my daughter's reading experience. She went from reluctant reader to devouring classics in weeks!",
+            "rating": 5,
+            "author_name": "Sarah M.",
+            "author_title": "Homeschool Parent",
+            "verified": true
+          }
+        },
+        "testimonial-2": {
+          "type": "testimonial",
+          "settings": {
+            "quote": "As a school librarian, I recommend Great Illustrated Classics to every student. The illustrations help bring these timeless stories to life.",
+            "rating": 5,
+            "author_name": "Jennifer T.",
+            "author_title": "School Librarian",
+            "verified": true
+          }
+        },
+        "testimonial-3": {
+          "type": "testimonial",
+          "settings": {
+            "quote": "My son has autism and these illustrated editions have been incredible for his comprehension. He finally loves reading!",
+            "rating": 5,
+            "author_name": "Michael R.",
+            "author_title": "Parent",
+            "verified": true
+          }
+        }
+      },
+      "block_order": ["testimonial-1", "testimonial-2", "testimonial-3"]
+    },
+    "newsletter": {
+      "type": "newsletter",
+      "settings": {
+        "icon": "mail",
+        "subheading": "Join Our Reading Club",
+        "heading": "Get 10% Off Your First Order",
+        "description": "Subscribe for exclusive deals, new releases, and reading tips for young bookworms.",
+        "placeholder": "Enter your email address",
+        "button_text": "Subscribe",
+        "success_message": "Thanks for subscribing! Check your email for your 10% discount code.",
+        "disclaimer": "By subscribing, you agree to our Privacy Policy. Unsubscribe anytime.",
+        "show_incentive": true
+      },
+      "blocks": {
+        "incentive-1": {
+          "type": "incentive",
+          "settings": {
+            "icon": "percent",
+            "text": "10% off first order"
+          }
+        },
+        "incentive-2": {
+          "type": "incentive",
+          "settings": {
+            "icon": "book",
+            "text": "New release alerts"
+          }
+        },
+        "incentive-3": {
+          "type": "incentive",
+          "settings": {
+            "icon": "gift",
+            "text": "Members-only deals"
+          }
+        }
+      },
+      "block_order": ["incentive-1", "incentive-2", "incentive-3"]
+    }
+  },
+  "order": [
+    "hero",
+    "featured-collections",
+    "featured-products",
+    "story",
+    "testimonials",
+    "newsletter"
+  ]
+}

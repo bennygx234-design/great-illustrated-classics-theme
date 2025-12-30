@@ -1,0 +1,52 @@
+<section class="collection-section section-padding">
+  <div class="container">
+    <header class="collection-header text-center">
+      <h1 class="heading-xl">{{ collection.title }}</h1>
+      {% if collection.description != blank %}
+        <div class="collection-description text-muted">{{ collection.description }}</div>
+      {% endif %}
+    </header>
+
+    {% paginate collection.products by 12 %}
+      <div class="product-grid" data-columns="4">
+        {% for product in collection.products %}
+          {% render 'product-card', product: product, index: forloop.index %}
+        {% else %}
+          <p class="text-center">No products found in this collection.</p>
+        {% endfor %}
+      </div>
+
+      {% if paginate.pages > 1 %}
+        <nav class="pagination">
+          {% if paginate.previous %}
+            <a href="{{ paginate.previous.url }}" class="pagination__link">Previous</a>
+          {% endif %}
+
+          {% for part in paginate.parts %}
+            {% if part.is_link %}
+              <a href="{{ part.url }}" class="pagination__link">{{ part.title }}</a>
+            {% else %}
+              <span class="pagination__current">{{ part.title }}</span>
+            {% endif %}
+          {% endfor %}
+
+          {% if paginate.next %}
+            <a href="{{ paginate.next.url }}" class="pagination__link">Next</a>
+          {% endif %}
+        </nav>
+      {% endif %}
+    {% endpaginate %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Collection Page",
+  "settings": [],
+  "presets": [
+    {
+      "name": "Collection Page"
+    }
+  ]
+}
+{% endschema %}

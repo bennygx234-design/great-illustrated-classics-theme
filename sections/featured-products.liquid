@@ -1,0 +1,185 @@
+<section
+  class="featured-products section"
+  id="featured-products-{{ section.id }}"
+  data-section-id="{{ section.id }}"
+  data-section-type="featured-products"
+>
+  <div class="container">
+    <!-- Section Header -->
+    <div class="section-header animate-on-scroll">
+      {%- if section.settings.subheading != blank -%}
+        <span class="section-subheading">{{ section.settings.subheading }}</span>
+      {%- endif -%}
+      {%- if section.settings.heading != blank -%}
+        <h2 class="section-heading">{{ section.settings.heading }}</h2>
+      {%- endif -%}
+      {%- if section.settings.description != blank -%}
+        <p class="section-description">{{ section.settings.description }}</p>
+      {%- endif -%}
+    </div>
+
+    <!-- Filter Tabs (Optional) -->
+    {%- if section.settings.show_filter_tabs -%}
+      <div class="product-tabs animate-on-scroll">
+        <button class="product-tab active" data-filter="all">All</button>
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'tab' -%}
+            <button class="product-tab" data-filter="{{ block.settings.collection.handle }}">
+              {{ block.settings.tab_label | default: block.settings.collection.title }}
+            </button>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+
+    <!-- Products Grid -->
+    <div class="products-grid products-grid--{{ section.settings.columns }}">
+      {%- liquid
+        if section.settings.collection != blank
+          assign products = section.settings.collection.products
+        else
+          assign products = collections['all'].products
+        endif
+      -%}
+
+      {%- for product in products limit: section.settings.products_to_show -%}
+        <div class="products-grid__item animate-on-scroll" style="--index: {{ forloop.index }};">
+          {% render 'product-card', product: product, lazy_load: true %}
+        </div>
+      {%- else -%}
+        <!-- Placeholder Products -->
+        {%- for i in (1..section.settings.products_to_show) -%}
+          <div class="products-grid__item animate-on-scroll" style="--index: {{ i }};">
+            <article class="product-card product-card--placeholder">
+              <div class="product-card__image-wrapper">
+                <div class="product-card__placeholder">
+                  {% render 'icon-book' %}
+                </div>
+              </div>
+              <div class="product-card__info">
+                <span class="product-card__type">Classic Literature</span>
+                <h3 class="product-card__title">
+                  <a href="#">Sample Book Title {{ i }}</a>
+                </h3>
+                <div class="product-card__price">
+                  <span class="product-card__price-current">$12.99</span>
+                </div>
+              </div>
+            </article>
+          </div>
+        {%- endfor -%}
+      {%- endfor -%}
+    </div>
+
+    <!-- View All Link -->
+    {%- if section.settings.show_view_all and section.settings.collection != blank -%}
+      <div class="section-footer animate-on-scroll">
+        <a href="{{ section.settings.collection.url }}" class="btn btn--primary">
+          <span>{{ section.settings.view_all_text | default: 'View All Books' }}</span>
+          {% render 'icon-arrow-right' %}
+        </a>
+      </div>
+    {%- endif -%}
+  </div>
+
+  <!-- Decorative Elements -->
+  <div class="featured-products__decoration">
+    <div class="decoration-circle decoration-circle--1"></div>
+    <div class="decoration-circle decoration-circle--2"></div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Featured Products",
+  "tag": "section",
+  "class": "section-featured-products",
+  "settings": [
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Bestselling Classics"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Our Most Loved Books"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description",
+      "default": "Discover the timeless stories that have captivated generations of young readers."
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collection"
+    },
+    {
+      "type": "range",
+      "id": "products_to_show",
+      "min": 2,
+      "max": 12,
+      "step": 1,
+      "default": 8,
+      "label": "Products to show"
+    },
+    {
+      "type": "select",
+      "id": "columns",
+      "label": "Columns",
+      "default": "4",
+      "options": [
+        { "value": "2", "label": "2 columns" },
+        { "value": "3", "label": "3 columns" },
+        { "value": "4", "label": "4 columns" },
+        { "value": "5", "label": "5 columns" }
+      ]
+    },
+    {
+      "type": "checkbox",
+      "id": "show_filter_tabs",
+      "label": "Show filter tabs",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "show_view_all",
+      "label": "Show view all button",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "view_all_text",
+      "label": "View all text",
+      "default": "View All Books"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "tab",
+      "name": "Filter Tab",
+      "settings": [
+        {
+          "type": "text",
+          "id": "tab_label",
+          "label": "Tab label"
+        },
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Collection"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Featured Products"
+    }
+  ]
+}
+{% endschema %}

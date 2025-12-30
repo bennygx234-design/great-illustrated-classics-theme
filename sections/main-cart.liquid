@@ -1,0 +1,71 @@
+<section class="cart-section section-padding">
+  <div class="container">
+    <h1 class="heading-xl text-center">Your Cart</h1>
+
+    {% if cart.item_count > 0 %}
+      <form action="{{ routes.cart_url }}" method="post" class="cart-form">
+        <div class="cart-items">
+          {% for item in cart.items %}
+            <div class="cart-item" data-line="{{ forloop.index }}">
+              <div class="cart-item__image">
+                {% if item.image %}
+                  {{ item.image | image_url: width: 150 | image_tag }}
+                {% endif %}
+              </div>
+
+              <div class="cart-item__details">
+                <h3 class="cart-item__title">
+                  <a href="{{ item.url }}">{{ item.product.title }}</a>
+                </h3>
+                {% unless item.product.has_only_default_variant %}
+                  <p class="cart-item__variant text-muted">{{ item.variant.title }}</p>
+                {% endunless %}
+                <p class="cart-item__price">{{ item.final_price | money }}</p>
+              </div>
+
+              <div class="cart-item__quantity">
+                <input type="number" name="updates[]" value="{{ item.quantity }}" min="0" class="cart-item__quantity-input">
+              </div>
+
+              <div class="cart-item__total">
+                {{ item.final_line_price | money }}
+              </div>
+
+              <a href="{{ item.url_to_remove }}" class="cart-item__remove">Remove</a>
+            </div>
+          {% endfor %}
+        </div>
+
+        <div class="cart-footer">
+          <div class="cart-subtotal">
+            <span>Subtotal:</span>
+            <span class="cart-subtotal__price">{{ cart.total_price | money }}</span>
+          </div>
+          <p class="cart-note text-muted">Shipping and taxes calculated at checkout.</p>
+
+          <div class="cart-actions">
+            <button type="submit" name="update" class="btn btn--secondary">Update Cart</button>
+            <button type="submit" name="checkout" class="btn btn--primary">Checkout</button>
+          </div>
+        </div>
+      </form>
+    {% else %}
+      <div class="cart-empty text-center">
+        <p class="text-lg">Your cart is empty</p>
+        <a href="{{ routes.collections_url }}" class="btn btn--primary">Continue Shopping</a>
+      </div>
+    {% endif %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Cart Page",
+  "settings": [],
+  "presets": [
+    {
+      "name": "Cart Page"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,65 @@
+<section class="search-section section-padding">
+  <div class="container">
+    <h1 class="heading-xl text-center">Search</h1>
+
+    <form action="{{ routes.search_url }}" method="get" class="search-form">
+      <div class="search-input-wrapper">
+        <input type="search" name="q" value="{{ search.terms | escape }}" placeholder="Search our store..." class="search-input">
+        <button type="submit" class="search-submit btn btn--primary">Search</button>
+      </div>
+    </form>
+
+    {% if search.performed %}
+      <p class="search-results-count text-center text-muted">
+        {{ search.results_count }} results for "{{ search.terms }}"
+      </p>
+
+      {% if search.results_count > 0 %}
+        {% paginate search.results by 12 %}
+          <div class="search-results product-grid" data-columns="4">
+            {% for result in search.results %}
+              {% if result.object_type == 'product' %}
+                {% render 'product-card', product: result, index: forloop.index %}
+              {% elsif result.object_type == 'article' %}
+                <article class="search-result-article">
+                  <h3><a href="{{ result.url }}">{{ result.title }}</a></h3>
+                  <p class="text-muted">{{ result.content | strip_html | truncate: 150 }}</p>
+                </article>
+              {% elsif result.object_type == 'page' %}
+                <div class="search-result-page">
+                  <h3><a href="{{ result.url }}">{{ result.title }}</a></h3>
+                  <p class="text-muted">{{ result.content | strip_html | truncate: 150 }}</p>
+                </div>
+              {% endif %}
+            {% endfor %}
+          </div>
+
+          {% if paginate.pages > 1 %}
+            <nav class="pagination">
+              {% if paginate.previous %}
+                <a href="{{ paginate.previous.url }}" class="pagination__link">Previous</a>
+              {% endif %}
+              {% if paginate.next %}
+                <a href="{{ paginate.next.url }}" class="pagination__link">Next</a>
+              {% endif %}
+            </nav>
+          {% endif %}
+        {% endpaginate %}
+      {% else %}
+        <p class="text-center">No results found. Try a different search term.</p>
+      {% endif %}
+    {% endif %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Search Results",
+  "settings": [],
+  "presets": [
+    {
+      "name": "Search Results"
+    }
+  ]
+}
+{% endschema %}

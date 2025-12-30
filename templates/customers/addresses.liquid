@@ -1,0 +1,43 @@
+<div class="customer-addresses section-padding">
+  <div class="container">
+    <h1 class="heading-xl">Your Addresses</h1>
+
+    <button class="btn btn--primary" onclick="document.getElementById('add-address').style.display='block'">Add New Address</button>
+
+    <div id="add-address" class="address-form" style="display:none;">
+      <h2 class="heading-md">Add Address</h2>
+      {% form 'customer_address', customer.new_address %}
+        {% render 'address-form', form: form %}
+        <button type="submit" class="btn btn--primary">Add Address</button>
+        <button type="button" class="btn btn--secondary" onclick="this.closest('.address-form').style.display='none'">Cancel</button>
+      {% endform %}
+    </div>
+
+    {% if customer.addresses.size > 0 %}
+      <div class="addresses-grid">
+        {% for address in customer.addresses %}
+          <div class="address-card">
+            {% if address == customer.default_address %}
+              <span class="address-default-badge">Default</span>
+            {% endif %}
+            <p>{{ address | format_address }}</p>
+            <div class="address-actions">
+              <button class="btn btn--sm btn--secondary" onclick="document.getElementById('edit-{{ address.id }}').style.display='block'">Edit</button>
+              <button class="btn btn--sm btn--outline" data-confirm="Are you sure?" onclick="Shopify.postLink('{{ address.url }}', {'parameters': {'_method': 'delete'}})">Delete</button>
+            </div>
+
+            <div id="edit-{{ address.id }}" class="address-form" style="display:none;">
+              {% form 'customer_address', address %}
+                {% render 'address-form', form: form %}
+                <button type="submit" class="btn btn--primary">Update</button>
+                <button type="button" class="btn btn--secondary" onclick="this.closest('.address-form').style.display='none'">Cancel</button>
+              {% endform %}
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p>You don't have any addresses saved yet.</p>
+    {% endif %}
+  </div>
+</div>

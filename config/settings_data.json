@@ -1,0 +1,50 @@
+{
+  "current": {
+    "color_primary": "#1a1a2e",
+    "color_secondary": "#16213e",
+    "color_accent": "#c9a962",
+    "color_background": "#fefefe",
+    "color_background_alt": "#f8f7f5",
+    "color_text": "#2d2d2d",
+    "color_text_light": "#6b6b6b",
+    "logo_width": 200,
+    "base_font_size": 16,
+    "heading_scale": 100,
+    "container_width": 1400,
+    "section_spacing": 100,
+    "border_radius_sm": 4,
+    "border_radius_md": 12,
+    "border_radius_lg": 24,
+    "enable_animations": true,
+    "enable_smooth_scroll": true,
+    "enable_page_transitions": true,
+    "enable_custom_cursor": true,
+    "enable_parallax": true,
+    "animation_style": "elegant",
+    "product_card_style": "elevated",
+    "product_card_hover_effect": true,
+    "show_secondary_image": true,
+    "show_vendor": false,
+    "show_rating": true,
+    "enable_quick_view": true,
+    "enable_quick_add": true,
+    "cart_type": "drawer",
+    "cart_show_free_shipping_bar": true,
+    "cart_free_shipping_threshold": "75",
+    "cart_enable_note": true,
+    "search_enable_predictive": true,
+    "search_show_vendor": false,
+    "search_show_price": true,
+    "sections": {
+      "header": {
+        "type": "header",
+        "settings": {}
+      },
+      "footer": {
+        "type": "footer",
+        "settings": {}
+      }
+    },
+    "content_for_index": []
+  }
+}

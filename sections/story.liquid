@@ -1,0 +1,279 @@
+<section
+  class="story section"
+  id="story-{{ section.id }}"
+  data-section-id="{{ section.id }}"
+  data-section-type="story"
+>
+  <div class="story__background">
+    <div class="story__gradient"></div>
+    {%- if section.settings.enable_parallax -%}
+      <div class="story__parallax-layer" data-parallax="0.3">
+        <div class="story__floating-book story__floating-book--1"></div>
+        <div class="story__floating-book story__floating-book--2"></div>
+        <div class="story__floating-book story__floating-book--3"></div>
+      </div>
+    {%- endif -%}
+  </div>
+
+  <div class="container">
+    <div class="story__grid">
+      <!-- Image Side -->
+      <div class="story__visual animate-on-scroll">
+        <div class="story__image-wrapper">
+          {%- if section.settings.image != blank -%}
+            <img
+              src="{{ section.settings.image | image_url: width: 800 }}"
+              srcset="
+                {{ section.settings.image | image_url: width: 400 }} 400w,
+                {{ section.settings.image | image_url: width: 600 }} 600w,
+                {{ section.settings.image | image_url: width: 800 }} 800w
+              "
+              sizes="(max-width: 768px) 100vw, 50vw"
+              alt="{{ section.settings.image.alt | default: section.settings.heading }}"
+              loading="lazy"
+              class="story__image"
+            >
+          {%- else -%}
+            <div class="story__image-placeholder">
+              {% render 'icon-book' %}
+            </div>
+          {%- endif -%}
+
+          <!-- Decorative Frame -->
+          <div class="story__image-frame"></div>
+
+          <!-- Floating Badge -->
+          {%- if section.settings.badge_text != blank -%}
+            <div class="story__badge">
+              <span class="story__badge-number">{{ section.settings.badge_number }}</span>
+              <span class="story__badge-text">{{ section.settings.badge_text }}</span>
+            </div>
+          {%- endif -%}
+        </div>
+
+        <!-- Stats Cards -->
+        {%- if section.settings.show_stats -%}
+          <div class="story__stats">
+            {%- for block in section.blocks -%}
+              {%- if block.type == 'stat' -%}
+                <div class="story__stat animate-on-scroll" style="--index: {{ forloop.index }};" {{ block.shopify_attributes }}>
+                  <span class="story__stat-number" data-count="{{ block.settings.number }}">0</span>
+                  <span class="story__stat-suffix">{{ block.settings.suffix }}</span>
+                  <span class="story__stat-label">{{ block.settings.label }}</span>
+                </div>
+              {%- endif -%}
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+      </div>
+
+      <!-- Content Side -->
+      <div class="story__content">
+        {%- if section.settings.subheading != blank -%}
+          <span class="section-subheading animate-on-scroll">{{ section.settings.subheading }}</span>
+        {%- endif -%}
+
+        {%- if section.settings.heading != blank -%}
+          <h2 class="story__heading animate-on-scroll">{{ section.settings.heading }}</h2>
+        {%- endif -%}
+
+        {%- if section.settings.text != blank -%}
+          <div class="story__text animate-on-scroll">
+            {{ section.settings.text }}
+          </div>
+        {%- endif -%}
+
+        <!-- Features List -->
+        {%- if section.settings.show_features -%}
+          <div class="story__features">
+            {%- for block in section.blocks -%}
+              {%- if block.type == 'feature' -%}
+                <div class="story__feature animate-on-scroll" style="--index: {{ forloop.index }};" {{ block.shopify_attributes }}>
+                  <div class="story__feature-icon">
+                    {% render 'icon', icon: block.settings.icon %}
+                  </div>
+                  <div class="story__feature-content">
+                    <h4 class="story__feature-title">{{ block.settings.title }}</h4>
+                    <p class="story__feature-text">{{ block.settings.text }}</p>
+                  </div>
+                </div>
+              {%- endif -%}
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+
+        {%- if section.settings.button_label != blank -%}
+          <div class="story__actions animate-on-scroll">
+            <a href="{{ section.settings.button_link }}" class="btn btn--primary">
+              <span>{{ section.settings.button_label }}</span>
+              {% render 'icon-arrow-right' %}
+            </a>
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Story / About",
+  "tag": "section",
+  "class": "section-story",
+  "settings": [
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Our Story"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Bringing Classics to Life Since 1990"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text",
+      "default": "<p>For over three decades, Great Illustrated Classics has been dedicated to making timeless literature accessible to young readers. Our beautifully illustrated adaptations preserve the heart of each story while making them perfect for developing readers.</p><p>Every book features illustrations on every other page, bringing characters and adventures to vivid life. Recommended by educators and loved by families worldwide.</p>"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    },
+    {
+      "type": "text",
+      "id": "badge_number",
+      "label": "Badge number",
+      "default": "66+"
+    },
+    {
+      "type": "text",
+      "id": "badge_text",
+      "label": "Badge text",
+      "default": "Classic Titles"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "Explore Our Story"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_stats",
+      "label": "Show statistics",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_features",
+      "label": "Show features",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_parallax",
+      "label": "Enable parallax effect",
+      "default": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "stat",
+      "name": "Statistic",
+      "settings": [
+        {
+          "type": "text",
+          "id": "number",
+          "label": "Number",
+          "default": "66"
+        },
+        {
+          "type": "text",
+          "id": "suffix",
+          "label": "Suffix",
+          "default": "+"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "Classic Titles"
+        }
+      ]
+    },
+    {
+      "type": "feature",
+      "name": "Feature",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "default": "book",
+          "options": [
+            { "value": "book", "label": "Book" },
+            { "value": "star", "label": "Star" },
+            { "value": "heart", "label": "Heart" },
+            { "value": "check", "label": "Checkmark" },
+            { "value": "pencil", "label": "Pencil" },
+            { "value": "award", "label": "Award" }
+          ]
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Illustrations on Every Page"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Text",
+          "default": "Beautiful artwork that brings stories to life and helps young readers engage with classic literature."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Story / About",
+      "blocks": [
+        {
+          "type": "stat",
+          "settings": { "number": "66", "suffix": "+", "label": "Classic Titles" }
+        },
+        {
+          "type": "stat",
+          "settings": { "number": "30", "suffix": "+", "label": "Years of Excellence" }
+        },
+        {
+          "type": "stat",
+          "settings": { "number": "1", "suffix": "M+", "label": "Books Sold" }
+        },
+        {
+          "type": "feature",
+          "settings": { "icon": "book", "title": "Illustrations on Every Page", "text": "Beautiful artwork brings stories to life." }
+        },
+        {
+          "type": "feature",
+          "settings": { "icon": "check", "title": "Educator Approved", "text": "Recommended by teachers and librarians." }
+        },
+        {
+          "type": "feature",
+          "settings": { "icon": "heart", "title": "Family Favorite", "text": "Loved by multiple generations of readers." }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,223 @@
+<section
+  class="newsletter section"
+  id="newsletter-{{ section.id }}"
+  data-section-id="{{ section.id }}"
+  data-section-type="newsletter"
+>
+  <div class="newsletter__background">
+    {%- if section.settings.background_image != blank -%}
+      <img
+        src="{{ section.settings.background_image | image_url: width: 1920 }}"
+        alt=""
+        loading="lazy"
+        class="newsletter__bg-image"
+      >
+    {%- endif -%}
+    <div class="newsletter__overlay"></div>
+    <div class="newsletter__gradient-orbs">
+      <div class="newsletter__orb newsletter__orb--1"></div>
+      <div class="newsletter__orb newsletter__orb--2"></div>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="newsletter__inner">
+      <div class="newsletter__content animate-on-scroll">
+        {%- if section.settings.icon != 'none' -%}
+          <div class="newsletter__icon">
+            {% render 'icon', icon: section.settings.icon %}
+          </div>
+        {%- endif -%}
+
+        {%- if section.settings.subheading != blank -%}
+          <span class="newsletter__subheading">{{ section.settings.subheading }}</span>
+        {%- endif -%}
+
+        {%- if section.settings.heading != blank -%}
+          <h2 class="newsletter__heading">{{ section.settings.heading }}</h2>
+        {%- endif -%}
+
+        {%- if section.settings.description != blank -%}
+          <p class="newsletter__description">{{ section.settings.description }}</p>
+        {%- endif -%}
+      </div>
+
+      <div class="newsletter__form-wrapper animate-on-scroll">
+        {% form 'customer', class: 'newsletter__form' %}
+          <input type="hidden" name="contact[tags]" value="newsletter">
+
+          {%- if form.errors -%}
+            <div class="newsletter__message newsletter__message--error">
+              {{ form.errors | default_errors }}
+            </div>
+          {%- endif -%}
+
+          {%- if form.posted_successfully? -%}
+            <div class="newsletter__message newsletter__message--success">
+              <span class="newsletter__success-icon">{% render 'icon-check' %}</span>
+              {{ section.settings.success_message }}
+            </div>
+          {%- else -%}
+            <div class="newsletter__form-inner">
+              <div class="newsletter__field">
+                <input
+                  type="email"
+                  name="contact[email]"
+                  id="newsletter-email-{{ section.id }}"
+                  class="newsletter__input"
+                  placeholder="{{ section.settings.placeholder }}"
+                  required
+                  autocomplete="email"
+                  aria-label="Email address"
+                >
+                <button type="submit" class="newsletter__submit btn btn--primary">
+                  <span>{{ section.settings.button_text }}</span>
+                  {% render 'icon-arrow-right' %}
+                </button>
+              </div>
+            </div>
+
+            {%- if section.settings.disclaimer != blank -%}
+              <p class="newsletter__disclaimer">{{ section.settings.disclaimer }}</p>
+            {%- endif -%}
+          {%- endif -%}
+        {% endform %}
+
+        <!-- Incentive -->
+        {%- if section.settings.show_incentive -%}
+          <div class="newsletter__incentive">
+            {%- for block in section.blocks -%}
+              <div class="newsletter__incentive-item" {{ block.shopify_attributes }}>
+                {% render 'icon', icon: block.settings.icon %}
+                <span>{{ block.settings.text }}</span>
+              </div>
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Newsletter",
+  "tag": "section",
+  "class": "section-newsletter",
+  "settings": [
+    {
+      "type": "select",
+      "id": "icon",
+      "label": "Icon",
+      "default": "mail",
+      "options": [
+        { "value": "none", "label": "None" },
+        { "value": "mail", "label": "Mail" },
+        { "value": "book", "label": "Book" },
+        { "value": "gift", "label": "Gift" },
+        { "value": "sparkle", "label": "Sparkle" }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Join Our Reading Club"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Get 10% Off Your First Order"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description",
+      "default": "Subscribe for exclusive deals, new releases, and reading tips for young bookworms."
+    },
+    {
+      "type": "text",
+      "id": "placeholder",
+      "label": "Input placeholder",
+      "default": "Enter your email address"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button text",
+      "default": "Subscribe"
+    },
+    {
+      "type": "text",
+      "id": "success_message",
+      "label": "Success message",
+      "default": "Thanks for subscribing! Check your email for your 10% discount code."
+    },
+    {
+      "type": "text",
+      "id": "disclaimer",
+      "label": "Disclaimer text",
+      "default": "By subscribing, you agree to our Privacy Policy. Unsubscribe anytime."
+    },
+    {
+      "type": "image_picker",
+      "id": "background_image",
+      "label": "Background image"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_incentive",
+      "label": "Show incentive items",
+      "default": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "incentive",
+      "name": "Incentive",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "default": "check",
+          "options": [
+            { "value": "check", "label": "Checkmark" },
+            { "value": "gift", "label": "Gift" },
+            { "value": "truck", "label": "Truck" },
+            { "value": "percent", "label": "Percent" },
+            { "value": "book", "label": "Book" },
+            { "value": "star", "label": "Star" }
+          ]
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text",
+          "default": "Exclusive deals"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Newsletter",
+      "blocks": [
+        {
+          "type": "incentive",
+          "settings": { "icon": "percent", "text": "10% off first order" }
+        },
+        {
+          "type": "incentive",
+          "settings": { "icon": "book", "text": "New release alerts" }
+        },
+        {
+          "type": "incentive",
+          "settings": { "icon": "gift", "text": "Members-only deals" }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

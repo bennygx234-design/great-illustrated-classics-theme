@@ -1,0 +1,21 @@
+<section class="section-404 section-padding">
+  <div class="container text-center">
+    <h1 class="heading-xl">{{ 'general.404.title' | t | default: 'Page not found' }}</h1>
+    <p class="text-lg text-muted">{{ 'general.404.subtext' | t | default: "Sorry, we couldn't find the page you're looking for." }}</p>
+    <a href="{{ routes.root_url }}" class="btn btn--primary">
+      {{ 'general.404.link' | t | default: 'Continue Shopping' }}
+    </a>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "404 Page",
+  "settings": [],
+  "presets": [
+    {
+      "name": "404 Page"
+    }
+  ]
+}
+{% endschema %}

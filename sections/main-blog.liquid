@@ -1,0 +1,50 @@
+<section class="blog-section section-padding">
+  <div class="container">
+    <h1 class="heading-xl text-center">{{ blog.title }}</h1>
+
+    {% paginate blog.articles by 9 %}
+      <div class="blog-grid">
+        {% for article in blog.articles %}
+          <article class="blog-card animate-on-scroll">
+            {% if article.image %}
+              <a href="{{ article.url }}" class="blog-card__image hover-zoom">
+                {{ article.image | image_url: width: 600 | image_tag }}
+              </a>
+            {% endif %}
+            <div class="blog-card__content">
+              <time class="blog-card__date text-sm text-muted">{{ article.published_at | date: '%B %d, %Y' }}</time>
+              <h2 class="blog-card__title heading-md">
+                <a href="{{ article.url }}">{{ article.title }}</a>
+              </h2>
+              <p class="blog-card__excerpt text-muted">{{ article.excerpt_or_content | strip_html | truncate: 150 }}</p>
+              <a href="{{ article.url }}" class="blog-card__link">Read More</a>
+            </div>
+          </article>
+        {% endfor %}
+      </div>
+
+      {% if paginate.pages > 1 %}
+        <nav class="pagination">
+          {% if paginate.previous %}
+            <a href="{{ paginate.previous.url }}" class="pagination__link">Previous</a>
+          {% endif %}
+          {% if paginate.next %}
+            <a href="{{ paginate.next.url }}" class="pagination__link">Next</a>
+          {% endif %}
+        </nav>
+      {% endif %}
+    {% endpaginate %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Blog Page",
+  "settings": [],
+  "presets": [
+    {
+      "name": "Blog Page"
+    }
+  ]
+}
+{% endschema %}

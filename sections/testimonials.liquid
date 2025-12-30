@@ -1,0 +1,252 @@
+<section
+  class="testimonials section"
+  id="testimonials-{{ section.id }}"
+  data-section-id="{{ section.id }}"
+  data-section-type="testimonials"
+>
+  <div class="testimonials__background">
+    <div class="testimonials__pattern"></div>
+  </div>
+
+  <div class="container">
+    <!-- Section Header -->
+    <div class="section-header animate-on-scroll">
+      {%- if section.settings.subheading != blank -%}
+        <span class="section-subheading">{{ section.settings.subheading }}</span>
+      {%- endif -%}
+      {%- if section.settings.heading != blank -%}
+        <h2 class="section-heading">{{ section.settings.heading }}</h2>
+      {%- endif -%}
+      {%- if section.settings.description != blank -%}
+        <p class="section-description">{{ section.settings.description }}</p>
+      {%- endif -%}
+    </div>
+
+    <!-- Testimonials Slider -->
+    <div class="testimonials__wrapper">
+      <div class="testimonials__slider" data-testimonials-slider>
+        {%- for block in section.blocks -%}
+          <div class="testimonial animate-on-scroll" style="--index: {{ forloop.index }};" {{ block.shopify_attributes }}>
+            <div class="testimonial__inner">
+              <!-- Quote Icon -->
+              <div class="testimonial__quote-icon">
+                {% render 'icon-quote' %}
+              </div>
+
+              <!-- Rating -->
+              {%- if block.settings.rating > 0 -%}
+                <div class="testimonial__rating">
+                  {%- for i in (1..5) -%}
+                    {%- if i <= block.settings.rating -%}
+                      {% render 'icon-star-filled' %}
+                    {%- else -%}
+                      {% render 'icon-star' %}
+                    {%- endif -%}
+                  {%- endfor -%}
+                </div>
+              {%- endif -%}
+
+              <!-- Quote Text -->
+              <blockquote class="testimonial__text">
+                {{ block.settings.quote }}
+              </blockquote>
+
+              <!-- Author -->
+              <div class="testimonial__author">
+                {%- if block.settings.author_image != blank -%}
+                  <div class="testimonial__avatar">
+                    <img
+                      src="{{ block.settings.author_image | image_url: width: 80 }}"
+                      alt="{{ block.settings.author_name }}"
+                      loading="lazy"
+                    >
+                  </div>
+                {%- else -%}
+                  <div class="testimonial__avatar testimonial__avatar--initials">
+                    {{ block.settings.author_name | slice: 0 }}{{ block.settings.author_name | split: ' ' | last | slice: 0 }}
+                  </div>
+                {%- endif -%}
+
+                <div class="testimonial__author-info">
+                  <span class="testimonial__author-name">{{ block.settings.author_name }}</span>
+                  {%- if block.settings.author_title != blank -%}
+                    <span class="testimonial__author-title">{{ block.settings.author_title }}</span>
+                  {%- endif -%}
+                </div>
+
+                {%- if block.settings.verified -%}
+                  <span class="testimonial__verified">
+                    {% render 'icon-check' %}
+                    Verified
+                  </span>
+                {%- endif -%}
+              </div>
+
+              <!-- Product Link (Optional) -->
+              {%- if block.settings.product != blank -%}
+                <a href="{{ block.settings.product.url }}" class="testimonial__product">
+                  <span class="testimonial__product-label">About:</span>
+                  <span class="testimonial__product-title">{{ block.settings.product.title }}</span>
+                </a>
+              {%- endif -%}
+            </div>
+          </div>
+        {%- endfor -%}
+      </div>
+
+      <!-- Slider Navigation -->
+      {%- if section.blocks.size > 3 -%}
+        <div class="testimonials__navigation">
+          <button class="testimonials__nav testimonials__nav--prev" data-slider-prev aria-label="Previous">
+            {% render 'icon-arrow-left' %}
+          </button>
+          <div class="testimonials__dots" data-slider-dots></div>
+          <button class="testimonials__nav testimonials__nav--next" data-slider-next aria-label="Next">
+            {% render 'icon-arrow-right' %}
+          </button>
+        </div>
+      {%- endif -%}
+    </div>
+
+    <!-- Trust Indicators -->
+    {%- if section.settings.show_trust_indicators -%}
+      <div class="testimonials__trust animate-on-scroll">
+        <div class="testimonials__trust-item">
+          <span class="testimonials__trust-number">4.9</span>
+          <div class="testimonials__trust-stars">
+            {%- for i in (1..5) -%}
+              {% render 'icon-star-filled' %}
+            {%- endfor -%}
+          </div>
+          <span class="testimonials__trust-label">Average Rating</span>
+        </div>
+        <div class="testimonials__trust-divider"></div>
+        <div class="testimonials__trust-item">
+          <span class="testimonials__trust-number">10,000+</span>
+          <span class="testimonials__trust-label">Happy Families</span>
+        </div>
+        <div class="testimonials__trust-divider"></div>
+        <div class="testimonials__trust-item">
+          <span class="testimonials__trust-number">30+</span>
+          <span class="testimonials__trust-label">Years Trusted</span>
+        </div>
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Testimonials",
+  "tag": "section",
+  "class": "section-testimonials",
+  "settings": [
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Reviews"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "What Parents & Educators Say"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description",
+      "default": "Join thousands of families who have discovered the joy of classic literature with our illustrated editions."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_trust_indicators",
+      "label": "Show trust indicators",
+      "default": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "testimonial",
+      "name": "Testimonial",
+      "settings": [
+        {
+          "type": "textarea",
+          "id": "quote",
+          "label": "Quote",
+          "default": "These books have transformed my daughter's reading experience. She went from reluctant reader to devouring classics in weeks!"
+        },
+        {
+          "type": "range",
+          "id": "rating",
+          "min": 0,
+          "max": 5,
+          "step": 1,
+          "default": 5,
+          "label": "Rating"
+        },
+        {
+          "type": "text",
+          "id": "author_name",
+          "label": "Author name",
+          "default": "Sarah M."
+        },
+        {
+          "type": "text",
+          "id": "author_title",
+          "label": "Author title",
+          "default": "Homeschool Parent"
+        },
+        {
+          "type": "image_picker",
+          "id": "author_image",
+          "label": "Author image"
+        },
+        {
+          "type": "checkbox",
+          "id": "verified",
+          "label": "Show verified badge",
+          "default": true
+        },
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Related product (optional)"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Testimonials",
+      "blocks": [
+        {
+          "type": "testimonial",
+          "settings": {
+            "quote": "These books have transformed my daughter's reading experience. She went from reluctant reader to devouring classics in weeks!",
+            "author_name": "Sarah M.",
+            "author_title": "Homeschool Parent"
+          }
+        },
+        {
+          "type": "testimonial",
+          "settings": {
+            "quote": "As a school librarian, I recommend Great Illustrated Classics to every student. The illustrations help bring these timeless stories to life.",
+            "author_name": "Jennifer T.",
+            "author_title": "School Librarian"
+          }
+        },
+        {
+          "type": "testimonial",
+          "settings": {
+            "quote": "My son has autism and these illustrated editions have been incredible for his comprehension. He finally loves reading!",
+            "author_name": "Michael R.",
+            "author_title": "Parent"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,58 @@
+<article class="article-section section-padding">
+  <div class="container container--narrow">
+    <header class="article-header text-center">
+      <time class="article-date text-muted">{{ article.published_at | date: '%B %d, %Y' }}</time>
+      <h1 class="heading-xl">{{ article.title }}</h1>
+      {% if article.author %}
+        <p class="article-author text-muted">By {{ article.author }}</p>
+      {% endif %}
+    </header>
+
+    {% if article.image %}
+      <div class="article-image">
+        {{ article.image | image_url: width: 1200 | image_tag: class: 'article-featured-image' }}
+      </div>
+    {% endif %}
+
+    <div class="article-content rte">
+      {{ article.content }}
+    </div>
+
+    {% if blog.comments_enabled? %}
+      <div class="article-comments">
+        <h3 class="heading-md">Comments ({{ article.comments_count }})</h3>
+
+        {% for comment in article.comments %}
+          <div class="comment">
+            <p class="comment-author">{{ comment.author }}</p>
+            <time class="comment-date text-sm text-muted">{{ comment.created_at | date: '%B %d, %Y' }}</time>
+            <div class="comment-content">{{ comment.content }}</div>
+          </div>
+        {% endfor %}
+
+        {% form 'new_comment', article %}
+          <div class="comment-form">
+            <input type="text" name="comment[author]" placeholder="Name" required>
+            <input type="email" name="comment[email]" placeholder="Email" required>
+            <textarea name="comment[body]" placeholder="Your comment" required></textarea>
+            <button type="submit" class="btn btn--primary">Post Comment</button>
+          </div>
+        {% endform %}
+      </div>
+    {% endif %}
+
+    <a href="{{ blog.url }}" class="btn btn--secondary">Back to {{ blog.title }}</a>
+  </div>
+</article>
+
+{% schema %}
+{
+  "name": "Article Page",
+  "settings": [],
+  "presets": [
+    {
+      "name": "Article Page"
+    }
+  ]
+}
+{% endschema %}

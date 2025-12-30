@@ -1,0 +1,261 @@
+<footer
+  class="footer"
+  id="footer-{{ section.id }}"
+  data-section-id="{{ section.id }}"
+  data-section-type="footer"
+>
+  <div class="footer__top">
+    <div class="container">
+      <div class="footer__grid">
+        <!-- Brand Column -->
+        <div class="footer__brand animate-on-scroll">
+          <a href="{{ routes.root_url }}" class="footer__logo">
+            {%- if section.settings.logo != blank -%}
+              <img
+                src="{{ section.settings.logo | image_url: width: 200 }}"
+                alt="{{ shop.name }}"
+                loading="lazy"
+                class="footer__logo-image"
+              >
+            {%- else -%}
+              <span class="footer__logo-text">
+                <span class="logo-main">Great Illustrated</span>
+                <span class="logo-sub">Classics</span>
+              </span>
+            {%- endif -%}
+          </a>
+
+          {%- if section.settings.description != blank -%}
+            <p class="footer__description">{{ section.settings.description }}</p>
+          {%- endif -%}
+
+          <!-- Social Links -->
+          <div class="footer__social">
+            {%- if settings.social_facebook != blank -%}
+              <a href="{{ settings.social_facebook }}" class="footer__social-link" aria-label="Facebook" target="_blank" rel="noopener">
+                {% render 'icon-facebook' %}
+              </a>
+            {%- endif -%}
+            {%- if settings.social_instagram != blank -%}
+              <a href="{{ settings.social_instagram }}" class="footer__social-link" aria-label="Instagram" target="_blank" rel="noopener">
+                {% render 'icon-instagram' %}
+              </a>
+            {%- endif -%}
+            {%- if settings.social_twitter != blank -%}
+              <a href="{{ settings.social_twitter }}" class="footer__social-link" aria-label="Twitter" target="_blank" rel="noopener">
+                {% render 'icon-twitter' %}
+              </a>
+            {%- endif -%}
+            {%- if settings.social_pinterest != blank -%}
+              <a href="{{ settings.social_pinterest }}" class="footer__social-link" aria-label="Pinterest" target="_blank" rel="noopener">
+                {% render 'icon-pinterest' %}
+              </a>
+            {%- endif -%}
+            {%- if settings.social_youtube != blank -%}
+              <a href="{{ settings.social_youtube }}" class="footer__social-link" aria-label="YouTube" target="_blank" rel="noopener">
+                {% render 'icon-youtube' %}
+              </a>
+            {%- endif -%}
+          </div>
+        </div>
+
+        <!-- Navigation Columns -->
+        {%- for block in section.blocks -%}
+          {%- case block.type -%}
+            {%- when 'menu' -%}
+              <div class="footer__nav animate-on-scroll" style="--index: {{ forloop.index }};" {{ block.shopify_attributes }}>
+                <h4 class="footer__nav-title">{{ block.settings.title }}</h4>
+                {%- if block.settings.menu != blank -%}
+                  <ul class="footer__nav-list">
+                    {%- for link in block.settings.menu.links -%}
+                      <li>
+                        <a href="{{ link.url }}" class="footer__nav-link">{{ link.title }}</a>
+                      </li>
+                    {%- endfor -%}
+                  </ul>
+                {%- endif -%}
+              </div>
+
+            {%- when 'contact' -%}
+              <div class="footer__contact animate-on-scroll" style="--index: {{ forloop.index }};" {{ block.shopify_attributes }}>
+                <h4 class="footer__nav-title">{{ block.settings.title }}</h4>
+                <ul class="footer__contact-list">
+                  {%- if block.settings.email != blank -%}
+                    <li>
+                      <a href="mailto:{{ block.settings.email }}" class="footer__contact-link">
+                        {% render 'icon-mail' %}
+                        <span>{{ block.settings.email }}</span>
+                      </a>
+                    </li>
+                  {%- endif -%}
+                  {%- if block.settings.phone != blank -%}
+                    <li>
+                      <a href="tel:{{ block.settings.phone | remove: ' ' | remove: '-' }}" class="footer__contact-link">
+                        {% render 'icon-phone' %}
+                        <span>{{ block.settings.phone }}</span>
+                      </a>
+                    </li>
+                  {%- endif -%}
+                  {%- if block.settings.address != blank -%}
+                    <li class="footer__contact-address">
+                      {% render 'icon-map-pin' %}
+                      <span>{{ block.settings.address }}</span>
+                    </li>
+                  {%- endif -%}
+                </ul>
+              </div>
+          {%- endcase -%}
+        {%- endfor -%}
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer Bottom -->
+  <div class="footer__bottom">
+    <div class="container">
+      <div class="footer__bottom-inner">
+        <!-- Copyright -->
+        <p class="footer__copyright">
+          &copy; {{ 'now' | date: '%Y' }} {{ shop.name }}. All rights reserved.
+          {%- if section.settings.show_powered_by -%}
+            <span class="footer__powered-by">Powered by Shopify</span>
+          {%- endif -%}
+        </p>
+
+        <!-- Payment Icons -->
+        {%- if section.settings.show_payment_icons -%}
+          <div class="footer__payment">
+            <span class="footer__payment-label">Secure Payment</span>
+            <div class="footer__payment-icons">
+              {{ shop.enabled_payment_types | payment_type_svg_tag }}
+            </div>
+          </div>
+        {%- endif -%}
+
+        <!-- Policies -->
+        {%- if section.settings.show_policies -%}
+          <nav class="footer__policies" aria-label="Footer policies">
+            {%- for policy in shop.policies -%}
+              {%- if policy != blank -%}
+                <a href="{{ policy.url }}">{{ policy.title }}</a>
+              {%- endif -%}
+            {%- endfor -%}
+          </nav>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+
+  <!-- Back to Top -->
+  <button class="footer__back-to-top" data-back-to-top aria-label="Back to top">
+    {% render 'icon-arrow-up' %}
+  </button>
+</footer>
+
+{% schema %}
+{
+  "name": "Footer",
+  "tag": "section",
+  "class": "section-footer",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Logo"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description",
+      "default": "Bringing classic literature to life for young readers since 1990. Beautifully illustrated adaptations of the world's greatest stories."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_payment_icons",
+      "label": "Show payment icons",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_policies",
+      "label": "Show policy links",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_powered_by",
+      "label": "Show Powered by Shopify",
+      "default": false
+    }
+  ],
+  "blocks": [
+    {
+      "type": "menu",
+      "name": "Menu",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Quick Links"
+        },
+        {
+          "type": "link_list",
+          "id": "menu",
+          "label": "Menu"
+        }
+      ]
+    },
+    {
+      "type": "contact",
+      "name": "Contact",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Contact Us"
+        },
+        {
+          "type": "text",
+          "id": "email",
+          "label": "Email",
+          "default": "support@greatillustratedclassics.com"
+        },
+        {
+          "type": "text",
+          "id": "phone",
+          "label": "Phone",
+          "default": "1-800-555-BOOK"
+        },
+        {
+          "type": "textarea",
+          "id": "address",
+          "label": "Address"
+        }
+      ]
+    }
+  ],
+  "default": {
+    "blocks": [
+      {
+        "type": "menu",
+        "settings": { "title": "Shop" }
+      },
+      {
+        "type": "menu",
+        "settings": { "title": "Company" }
+      },
+      {
+        "type": "menu",
+        "settings": { "title": "Support" }
+      },
+      {
+        "type": "contact",
+        "settings": { "title": "Contact Us" }
+      }
+    ]
+  }
+}
+{% endschema %}
