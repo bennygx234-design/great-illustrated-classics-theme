@@ -1,0 +1,63 @@
+<div id="cart-drawer" class="cart-drawer" aria-hidden="true">
+  <div class="cart-drawer__overlay" data-cart-drawer-close></div>
+  <div class="cart-drawer__content">
+    <div class="cart-drawer__header">
+      <h2 class="cart-drawer__title">{{ 'cart.title' | t }}</h2>
+      <button type="button" class="cart-drawer__close" data-cart-drawer-close aria-label="{{ 'accessibility.close' | t }}">
+        {% render 'icon-close' %}
+      </button>
+    </div>
+
+    <div class="cart-drawer__body">
+      {% if cart.item_count > 0 %}
+        <form action="{{ routes.cart_url }}" method="post" id="cart-drawer-form">
+          <div class="cart-drawer__items">
+            {% for item in cart.items %}
+              <div class="cart-drawer__item" data-cart-item="{{ item.key }}">
+                <div class="cart-drawer__item-image">
+                  {% if item.image %}
+                    <img src="{{ item.image | image_url: width: 150 }}" alt="{{ item.title | escape }}" loading="lazy">
+                  {% endif %}
+                </div>
+                <div class="cart-drawer__item-details">
+                  <a href="{{ item.url }}" class="cart-drawer__item-title">{{ item.product.title }}</a>
+                  {% unless item.product.has_only_default_variant %}
+                    <p class="cart-drawer__item-variant">{{ item.variant.title }}</p>
+                  {% endunless %}
+                  <div class="cart-drawer__item-price">
+                    {{ item.final_line_price | money }}
+                  </div>
+                  <div class="cart-drawer__item-quantity">
+                    <button type="button" class="cart-drawer__quantity-btn" data-quantity-minus aria-label="{{ 'cart.decrease_quantity' | t }}">-</button>
+                    <input type="number" name="updates[]" value="{{ item.quantity }}" min="0" aria-label="{{ 'cart.quantity' | t }}">
+                    <button type="button" class="cart-drawer__quantity-btn" data-quantity-plus aria-label="{{ 'cart.increase_quantity' | t }}">+</button>
+                  </div>
+                </div>
+                <button type="button" class="cart-drawer__item-remove" data-cart-remove="{{ item.key }}" aria-label="{{ 'cart.remove' | t }}">
+                  {% render 'icon-close' %}
+                </button>
+              </div>
+            {% endfor %}
+          </div>
+        </form>
+      {% else %}
+        <div class="cart-drawer__empty">
+          <p>{{ 'cart.empty' | t }}</p>
+          <a href="{{ routes.all_products_collection_url }}" class="button">{{ 'cart.continue_shopping' | t }}</a>
+        </div>
+      {% endif %}
+    </div>
+
+    {% if cart.item_count > 0 %}
+      <div class="cart-drawer__footer">
+        <div class="cart-drawer__subtotal">
+          <span>{{ 'cart.subtotal' | t }}</span>
+          <span>{{ cart.total_price | money }}</span>
+        </div>
+        <p class="cart-drawer__note">{{ 'cart.taxes_and_shipping_at_checkout' | t }}</p>
+        <a href="{{ routes.cart_url }}" class="button button--secondary">{{ 'cart.view_cart' | t }}</a>
+        <button type="submit" name="checkout" form="cart-drawer-form" class="button button--primary">{{ 'cart.checkout' | t }}</button>
+      </div>
+    {% endif %}
+  </div>
+</div>

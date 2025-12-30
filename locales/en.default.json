@@ -2,7 +2,8 @@
   "general": {
     "password_page": {
       "opening_soon": "Opening Soon",
-      "powered_by_shopify_html": "Powered by Shopify"
+      "powered_by_shopify_html": "Powered by Shopify",
+      "admin_link": "Enter using password"
     },
     "404": {
       "title": "Page not found",
@@ -52,7 +53,18 @@
       "checkout": "Checkout",
       "update": "Update",
       "remove": "Remove"
-    }
+    },
+    "title": "Your Cart",
+    "empty": "Your cart is empty",
+    "subtotal": "Subtotal",
+    "continue_shopping": "Continue Shopping",
+    "checkout": "Checkout",
+    "view_cart": "View Cart",
+    "remove": "Remove",
+    "quantity": "Quantity",
+    "decrease_quantity": "Decrease quantity",
+    "increase_quantity": "Increase quantity",
+    "taxes_and_shipping_at_checkout": "Taxes and shipping calculated at checkout"
   },
   "customer": {
     "account": {

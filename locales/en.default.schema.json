@@ -1,0 +1,95 @@
+{
+  "settings_schema": {
+    "logo_branding": {
+      "name": "Logo & Branding"
+    },
+    "colors": {
+      "name": "Colors"
+    },
+    "typography": {
+      "name": "Typography"
+    },
+    "layout": {
+      "name": "Layout"
+    },
+    "animations": {
+      "name": "Animations"
+    },
+    "product_cards": {
+      "name": "Product Cards"
+    },
+    "cart": {
+      "name": "Cart"
+    },
+    "social_media": {
+      "name": "Social Media"
+    },
+    "search": {
+      "name": "Search"
+    },
+    "advanced": {
+      "name": "Advanced"
+    }
+  },
+  "sections": {
+    "header": {
+      "name": "Header",
+      "settings": {
+        "logo_position": {
+          "label": "Logo position"
+        },
+        "enable_sticky": {
+          "label": "Enable sticky header"
+        }
+      }
+    },
+    "footer": {
+      "name": "Footer",
+      "settings": {
+        "show_payment_icons": {
+          "label": "Show payment icons"
+        }
+      }
+    },
+    "hero": {
+      "name": "Hero",
+      "settings": {
+        "image": {
+          "label": "Background image"
+        },
+        "heading": {
+          "label": "Heading"
+        },
+        "subheading": {
+          "label": "Subheading"
+        }
+      }
+    },
+    "featured_collections": {
+      "name": "Featured Collections"
+    },
+    "featured_products": {
+      "name": "Featured Products"
+    },
+    "newsletter": {
+      "name": "Newsletter"
+    },
+    "testimonials": {
+      "name": "Testimonials"
+    },
+    "story": {
+      "name": "Our Story"
+    }
+  },
+  "blocks": {
+    "product": {
+      "name": "Product"
+    },
+    "collection": {
+      "name": "Collection"
+    },
+    "testimonial": {
+      "name": "Testimonial"
+    }
+  }
+}
